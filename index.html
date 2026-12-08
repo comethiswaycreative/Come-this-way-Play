@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Come This Way: Play</title>
+<meta name="claude:search" content="A daily kids' activity planner for parents. Pick an age from newborn to 9 plus and get five low-material activities a day, one each for big movement, hands, talking, thinking and feelings. Tick them off, swap ideas, browse the full list and track milestones. Looks like a pastel pink and soft navy hopscotch court. Also: child development activities app, milestone checklist.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE everyday, playful
+   IDEA a painted playground hopscotch: five squares, five skills, hop home
+   PICTURE the live court; squares get a stone when done
+   COLOUR pastel navy court, white lines, five pinks; Baloo 2 + Nunito
+   LAYOUT phone: ages, week, court, instructions; wide: court left, instructions right */
+:root{color-scheme:light dark;--bg:light-dark(#fff8fb,#252f55);--ink:light-dark(#2f3d6b,#fff0f6);--soft:light-dark(#5a6488,#d9cfe2);--line:light-dark(#fbdbe7,#46538a);--court:light-dark(#566799,#3f4f85);--c0:#ffc2d9;--c1:#ffdde9;--c2:#ffebf3;--c3:#ffcfe1;--c4:#ffe3ed}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #ff4f9a;outline-offset:2px}
+.in{max-width:1080px;margin:auto;padding-inline:max(16px,3vw)}
+svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--court);color:#fff;padding-top:16px}
+h1{font-size:32px;font-weight:800;color:#ffcbdf}
+.ages{display:flex;gap:8px;overflow-x:auto;padding:12px 4px 14px;margin-inline:-4px;scrollbar-width:none}
+.ages button{flex:none;border:2px solid #fff;background:none;color:#fff;border-radius:999px;padding:0 15px;font-weight:800;white-space:nowrap}
+.ages button[aria-pressed=true]{background:#ffcbdf;border-color:#ffcbdf;color:#2f3d6b}
+</style>
+<header><div class="in"><h1>Come This Way: Play</h1><div class="ages" id="ages" role="group" aria-label="Child's age"></div></div></header>
+<main>
+<section id="v-today">
+<style>
+.top{background:var(--court);color:#fff;padding-bottom:24px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:16px}
+.week button{border:0;border-radius:12px;background:#ffffff1f;color:#fff;padding:6px 0;line-height:1.2;font-size:13px;font-weight:700}
+.week b{display:block;font-size:18px}
+.week button[aria-pressed=true]{background:#ffcbdf;color:#2f3d6b}
+.court{display:grid;grid-template-columns:1fr 1fr;max-width:460px;margin:auto;gap:5px}
+.sq{border:4px solid #fff;color:#2f3d6b;padding:9px 11px;min-height:98px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:4px;position:relative;border-radius:4px}
+.sq:first-child{grid-column:1/-1;justify-self:center;width:64%}
+.sq span{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;line-height:1.15}
+.sq strong{font:700 18px/1.08 "Baloo 2",Nunito,sans-serif;overflow-wrap:anywhere}
+.sq.done::after{content:"✓";position:absolute;right:6px;top:6px;width:34px;height:34px;border-radius:48% 52% 45% 55%;background:#2f3d6b;color:#fff;display:grid;place-items:center;font-weight:800;animation:drop .3s ease-out}
+@keyframes drop{from{transform:translateY(-30px) scale(1.4)}}
+.home{grid-column:1/-1;border:4px solid #fff;border-radius:4px 4px 230px 230px;text-align:center;padding:10px 20% 18px;font:700 20px/1.15 "Baloo 2",Nunito,sans-serif;min-height:82px;display:grid;place-items:center}
+.home.full{background:#ffcbdf;color:#2f3d6b}
+.plan{padding-block:22px}
+.note{margin:0 0 6px;color:var(--soft)}
+.act{padding:18px 0;border-bottom:2px solid var(--line);scroll-margin-top:12px}
+.tag{display:inline-flex;align-items:center;gap:6px;color:#2f3d6b;font-weight:800;font-size:14px;border-radius:4px;padding:3px 10px 3px 6px}
+.act h3{font-size:24px;margin:9px 0 4px}
+.act p{margin:4px 0;max-width:62ch}
+.meta{color:var(--soft);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{border:2px solid var(--ink);background:none;border-radius:999px;padding:0 18px;font-weight:800}
+.btn.on{background:var(--ink);color:var(--bg)}
+#msg{color:var(--soft);font-size:14px;margin:14px 0 0}
+@media(min-width:860px){.today{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);max-width:1240px;margin:auto}.top{background:none;padding:0}#v-today{background:linear-gradient(90deg,var(--court) 50%,var(--bg) 50%)}.today>.top{background:var(--court);padding-block:8px 32px}.today>.plan{background:var(--bg);padding-inline:36px}.stick{position:sticky;top:12px}}
+</style>
+<div class="today"><div class="top"><div class="in stick"><div class="week" id="week" role="group" aria-label="Day"></div><div class="court" id="court"></div></div></div>
+<div class="plan in"><h2 id="dayh" style="font-size:28px"></h2><p class="note" id="move"></p><div id="acts"></div><p id="msg" role="status"></p></div></div>
+</section>
+<section id="v-ideas" hidden>
+<style>
+.pad{padding-block:22px}
+.pad h2{font-size:28px;margin-bottom:6px}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.fl button{border:2px solid var(--line);background:none;border-radius:999px;padding:0 14px;font-weight:700}
+.fl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(min-width:800px){#list{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}}
+</style>
+<div class="in pad"><h2 id="ih"></h2><div class="fl" id="fl" role="group" aria-label="Filter ideas"></div><div id="list"></div></div>
+</section>
+<section id="v-miles" hidden>
+<style>
+.ms{display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 0;border-bottom:2px solid var(--line);cursor:pointer}
+.ms input{width:26px;height:26px;flex:none;accent-color:#566799;margin:0}
+.help{margin-top:22px;background:var(--c0);color:#2f3d6b;padding:16px 18px;border-radius:4px;max-width:70ch}
+.help p{margin:0 0 8px}.help p:last-child{margin:0}
+.src{color:var(--soft);font-size:14px;max-width:70ch}a{color:inherit}
+</style>
+<div class="in pad"><h2 id="mh"></h2><p class="note" id="mn"></p><div id="ml"></div>
+<div class="help"><p><b>Children develop at their own pace.</b> This list is for noticing and encouraging. It cannot diagnose anything.</p><p>If your child is missing a milestone, has lost a skill they once had, or something worries you, speak to your doctor or clinic now rather than waiting. For a baby born more than 3 weeks early, use corrected age.</p></div>
+<p class="src">Milestones up to age 5 are shortened from the <a href="https://www.cdc.gov/act-early/milestones/index.html">CDC checklists</a>, which list what at least 75% of children can do by that age. Movement goals follow World Health Organization guidelines. The CDC has no checklists after 5, so from there the lists are common skills to practise. The activities are general play ideas, not therapy.</p></div>
+</section>
+</main>
+<style>
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:2px solid var(--line);display:flex;justify-content:center;padding:6px 8px max(6px,env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;max-width:200px;border:0;background:none;border-radius:12px;font-weight:800;min-height:52px}
+nav button[aria-pressed=true]{background:#ffcbdf;color:#2f3d6b}
+</style>
+<nav id="nav" aria-label="Views"><button data-v="today">Today</button><button data-v="ideas">All ideas</button><button data-v="miles">Milestones</button></nav>
+<script>
+{
+const SK=[["Big moves",'<path d="M4 20l5-5 1-5 4 3 1 6M10 10l5-3 4 3"/><circle cx="16" cy="3.5" r="1.8"/>'],["Busy hands",'<path d="M7 12V6a1.5 1.5 0 013 0v5-7a1.5 1.5 0 013 0v7-5.500a1.500 1.500 0 013 0V13l1.500-2a1.500 1.500 0 012.500 1.500L17 19q-1.500 2-4 2h-1q-3 0-5-3l-3-4.500a1.500 1.500 0 012.500-1.500z"/>'],["Talking",'<path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M8 8.500h8M8 12h5"/>'],["Thinking",'<path d="M9 18h6M10 21h4M8.500 15a6.500 6.500 0 117 0v1h-7z"/>'],["Feelings",'<path d="M12 20S3 14.500 3 8.500A4.500 4.500 0 0112 7a4.500 4.500 0 019 1.500C21 14.500 12 20 12 20z"/>']];
+// Each group: six activities per skill, in skill order. name|minutes|needs|how|builds
+const G=[
+{id:"b0",t:"Baby 0–6m",n:"Baby, birth to 6 months",mv:"Aim for at least 30 minutes of tummy time a day while awake, in tiny bursts. Stay within reach, and always put baby on their back to sleep.",mn:"What most babies do by 6 months",ms:"Knows familiar people|Laughs|Likes looking in a mirror|Takes turns making sounds with you|Blows raspberries and squeals|Reaches for a toy they want|Puts things in their mouth to explore|Rolls from tummy to back|Pushes up with straight arms on their tummy|Leans on hands for support when sitting",a:`Chest-to-chest tummy time|3|Nothing|Lie back awake and place baby tummy-down on your chest. Talk until they lift their head to find you.|Neck and back strength
+Bicycle legs|3|Nothing|Baby lies on their back. Gently move their legs in slow circles while you sing. Stop if they stiffen.|Hip movement, body awareness
+Face on the floor|5|A blanket|Put baby on their tummy and lie down facing them. Move your face slowly left and right.|Head control
+Side-lying play|5|A rolled towel|Lay baby on their side with the towel behind their back. Put a toy near their hands. Stay beside them, then remove the towel.|Getting ready to roll
+Aeroplane hold|3|Nothing|Carry baby tummy-down along your forearm, supporting the head and chest. Walk slowly around the room.|Core strength, balance
+Reach and roll|5|A favourite toy|Baby on their back. Move a toy slowly from in front of their face out to one side so they turn after it. Repeat on the other side.|Rolling
+Finger grip|3|Nothing|Place your finger in baby's palm and let them hold on. Swap hands and gently wiggle.|Grasping
+Texture tour|5|Soft cloths|Stroke baby's hands and feet with a towel, a cotton shirt and something silky. Name each feeling.|Touch
+Kick the paper|5|A sheet of baking paper|Hold the paper at baby's feet so kicks make it crackle. Keep hold of it and put it away after.|Cause and effect
+Hands to the middle|3|Nothing|Bring baby's hands together and clap them softly to a song. Let them find their mouth.|Using two hands together
+Wooden spoon reach|5|A clean wooden spoon|Hold the spoon within arm's reach. Wait while they swipe at it, then let them hold it with you.|Reaching
+Sock spotting|5|A bright sock|Put one bright sock on baby's foot and bend the knee so they can see and grab it.|Hand-eye coordination
+Coo and wait|5|Nothing|Say "ooh", then wait a full five seconds. When baby makes any sound, copy it back.|Turn-taking in conversation
+Tell the nappy story|3|Nothing|Describe every step of a nappy change: "Up go your legs. Here's the cool wipe."|Listening, vocabulary
+Same song, same time|3|Nothing|Choose one song for bath or bed and sing it every day with the same hand movements.|Memory, language rhythm
+Raspberry chat|3|Nothing|Blow a raspberry, pause and smile. Let baby watch your mouth and try.|Mouth control
+Window talk|5|A window|Hold baby facing out. Name three things you see, slowly, pointing to each.|Vocabulary
+Cuddle and read|5|Any book|Hold baby close and read anything aloud with a lively voice. The sound matters, not the story.|Listening
+Follow the face|3|Nothing|Hold baby about 25 cm away. Move your head slowly to one side and wait for their eyes to follow.|Visual tracking
+Bold pictures|5|Paper, black pen|Draw thick stripes, a spiral and a face. Hold each in view for a while, then change it.|Focus
+Where's that sound?|3|A spoon and cup|Tap gently to one side of baby, out of sight. Wait for them to turn, then show them.|Locating sound
+Slow scarf peekaboo|3|A light scarf|Cover your own face, not baby's. Count to two and reappear smiling.|Object permanence
+Light and shade walk|5|Nothing|Walk from a dim room to a bright one, or under a tree. Stop where baby stares. Keep their eyes out of direct sun.|Noticing
+Two-toy choice|3|Two safe toys|Hold up two toys. Whichever they look at longest, bring it closer.|Attention, choice
+Skin-to-skin rest|10|Nothing|Hold baby in just a nappy on your bare chest, with a blanket over their back and their face clear. Stay awake.|Bonding, calm
+Mirror friends|5|A mirror|Hold baby in front of a mirror. Point to their nose, then yours. Smile and see who smiles back.|Social smiling
+Gentle massage|5|Clean hands|Warm your hands and stroke from thigh to foot, then shoulder to hand. Follow baby's cues and stop if they turn away.|Calming, body awareness
+Kitchen slow dance|5|Music|Hold baby close, support their head and sway. Hum so they feel it in your chest.|Security, balance
+Copycat faces|3|Nothing|Stick out your tongue or open your mouth wide. Wait. Young babies often copy.|Connection, imitation
+Family voices|5|Nothing|Pass baby to another family member for a song. Keep your own face in view.|Trusting others`},
+{id:"b6",t:"Baby 6–12m",n:"Baby, 6 to 12 months",mv:"Give plenty of floor play through the day. Babies not yet moving around still need 30 minutes of tummy time.",mn:"What most babies do by their first birthday",ms:"Plays games with you, like pat-a-cake|Waves bye-bye|Calls a parent mama, dada or a special name|Understands no and pauses|Puts something into a container|Looks for things they saw you hide|Pulls up to stand|Walks holding on to furniture|Drinks from a cup without a lid while you hold it|Picks up small things with thumb and finger",a:`Cushion mountain|10|Cushions|Lay cushions on the floor and put a toy on the other side. Encourage baby to crawl over while you stay close.|Crawling, core strength
+Sofa cruise|10|A sturdy sofa|Place toys along the seat a step apart. Baby stands holding on and shuffles sideways to each.|Standing, stepping
+Row your boat|5|Nothing|Sit baby facing you, hold them around the body and rock slowly forward and back as you sing.|Sitting balance
+Crawl chase|5|Clear floor|Get on hands and knees and crawl after baby. Then crawl away and let them catch you.|Strength, coordination
+Ball roll|5|A soft ball or rolled socks|Sit opposite with legs apart. Roll the ball between you and cheer each push.|Balance, coordination
+Tunnel of legs|5|Nothing|Stand with your legs wide, or make a bridge on all fours. Call baby through.|Crawling, spatial sense
+Drop and clang|5|Pot, large spoons|Show baby how to drop a spoon in the pot. Tip it out and start again.|Letting go on purpose
+Pincer snack|10|Soft peas or banana bits|In the high chair, put a few pea-sized soft pieces on the tray to pick up. Sit with them the whole time.|Thumb and finger grip
+Box of scarves|5|Tissue box, cloths|Stuff light cloths in an empty tissue box and let baby pull them out. Take away any plastic lining.|Pulling, hand strength
+Paper crumple|5|Plain paper|Scrunch paper together and listen. Watch closely so none is eaten, and clear it away after.|Hand strength
+Two-spoon band|5|Two wooden spoons|Give baby one for each hand. Bang them together, then on the floor, then on a pot.|Using both hands
+High chair finger paint|10|Plain yoghurt|If baby already eats yoghurt safely, spoon some on the tray. Draw lines together with your fingers.|Finger control, touch
+Wave at everything|5|Nothing|Say goodbye to the bath, the cup and the dog, waving each time. Help baby's hand wave too.|Gestures
+Animal sounds|5|Pictures or toys|Show one animal, make its sound and pause. Use the same three animals all week.|Copying sounds
+Name that body part|3|Nothing|At bath time say "I'm washing your toes" as you touch each part.|Vocabulary
+Babble back|5|Nothing|When baby says "bababa", say it back, then change one sound: "bababee". Wait for a reply.|Conversation
+Point and name walk|10|Nothing|Carry baby round the house. Wherever they look or point, stop and name it twice.|First words
+Flap book|5|A folded card|Draw a simple face inside a folded card. Ask "Who's there?" and let baby open it.|Listening, book skills
+Cup hide|5|A cup, a toy|Hide a toy bigger than baby's fist under a cloth or cup while they watch. Ask where it went.|Object permanence
+Fill and dump|10|A bowl, large safe objects|Fill a bowl with big lids and blocks. Tip out, refill, repeat.|Problem solving
+String pull|5|A toy, a short cloth strip|Lay a toy on one end of a cloth just out of reach. Show how pulling brings it close. Put it away after.|Cause and effect
+Which hand?|3|A large toy|Show the toy, close it in one hand behind you, then hold out both hands. Let baby choose.|Memory
+Splash science|10|A shallow tray of water|Sit baby on a towel beside a tray with a finger's depth of water. Keep a hand on them and empty it straight after.|Exploring cause and effect
+Nest the bowls|5|Two or three plastic bowls|Put bowls inside each other, take them apart, and let baby try.|Size and space
+Peekaboo doorway|5|Nothing|Pop out from behind a door, calling first so baby hears you. Keep the gap short.|Coping with separation
+Pat-a-cake|3|Nothing|Clap hands together and sing slowly. Stop before the last word and wait for their reaction.|Social games
+Give and take|5|A toy|Hold out your hand and say "to me?" Take the toy, say thank you and hand it straight back.|Sharing, trust
+Happy, sad, surprised|3|A mirror|Make one big face at a time in the mirror and name it.|Reading emotions
+Tickle countdown|3|Nothing|Say "one... two..." and hover your fingers before a tiny tickle. Stop when they look away.|Anticipation, consent
+Cuddle the teddy|5|A soft toy|Hug and pat the toy, then pass it to baby to try. Say "gentle".|Kindness`},
+{id:"a1",t:"1–2",n:"Ages 1 to 2",mv:"Aim for at least 3 hours of movement spread across the day. Walking, dancing and climbing all count.",mn:"What most children do by their second birthday",ms:"Notices when others are hurt or upset|Points to things in a book when asked|Says two words together, like more milk|Points to at least two body parts|Uses gestures like blowing a kiss or nodding|Holds something in one hand while using the other|Plays with more than one toy at once|Kicks a ball|Runs|Walks up a few stairs, with or without help|Eats with a spoon",a:`Push the laundry|10|Washing basket|Load the basket with clothes and let your toddler push it across the room. Add more for a challenge.|Leg and core strength
+Bubble stomp|10|Dish soap, water|Blow bubbles through your hand or a wire loop. Your toddler stomps and claps them. Wipe wet floors.|Balance, coordination
+Animal walk|5|Nothing|Walk like an elephant, crawl like a cat, stretch like a giraffe. Follow their ideas too.|Whole-body coordination
+Kick the sock ball|5|Rolled socks|Roll socks into a big ball and kick it to a wall together. Hold a hand if they wobble.|Kicking, balance
+Pillow path|10|Pillows|Lay a line of pillows on a non-slip floor. Hold hands and step along without touching the floor.|Balance
+Dance and freeze|5|Music|Dance together. Stop the music and say "freeze!" Hold still, then start again.|Control, balance
+Post the lids|10|Box, large jar lids|Cut a slot in a box and post lids wider than 5 cm. Open it and do it again.|Hand-eye coordination
+Water pouring|10|Two plastic cups|At the bath or a tray, pour from cup to cup. Stay within arm's reach and empty the water after.|Wrist control
+Big scribble|10|Paper, chunky crayons|Tape paper to the floor. Scribble side by side, big circles and fast lines.|Early drawing
+Tear and drop|5|Old paper|Show how to tear paper using both hands, then drop the pieces in a bowl.|Finger strength
+Stack and crash|10|Boxes or plastic tubs|Build a tower of two, then four. Let them knock it down.|Careful placing
+Sponge squeeze|10|Sponge, two bowls|Soak up water in one bowl and squeeze it into the other. Stay close and empty both after.|Hand strength
+Where's your nose?|3|Nothing|Ask for nose, tummy and knees. Then get it wrong yourself and let them correct you.|Body words
+Add one word|5|Nothing|When they say "car", you say "red car". When they say "more", say "more banana".|Joining words
+Book pointing|10|A picture book|Skip the text. Ask "Where's the dog?" and wait. Let them choose the next page.|Understanding words
+Telephone chat|5|A banana or block|Hold a pretend phone, say hello, ask a question and pass it over.|Conversation
+Pause the song|5|Nothing|Sing a favourite and stop before the last word. Wait for them to fill it in.|Memory for words
+Fetch it, please|5|Household things|Ask for one thing: "Bring me your shoe." Cheer, then ask for another.|Following directions
+Match the socks|5|3 pairs of socks|Lay out one of each pair. Hold up its partner and ask "Same?"|Matching
+Noisy hide and seek|5|A phone or music toy|Hide something playing music under a cushion. Follow the sound together.|Problem solving
+Shape of the pot lid|10|Pots and lids|Give them three pots and three lids of different sizes to work out.|Size, trial and error
+In, on, under|5|A teddy, a box|Put teddy in, on and under the box, saying the word. Then ask them to do it.|Position words
+Sink or float|10|Bowl of water, big safe items|Drop in a spoon, a cup and a plastic lid. Say what happened. Stay within reach and empty it after.|Cause and effect
+Follow the ant|10|Outdoors|Find an ant or leaf and watch it together for as long as they want. Say what it does.|Attention
+Feed teddy|10|Teddy, bowl, spoon|Teddy is hungry, then sleepy. Let your toddler feed him and tuck him in.|Caring, pretend play
+Little helper|5|A cloth|Give them a damp cloth to wipe the table beside you. Thank them for the help.|Independence
+Two good choices|2|Nothing|Offer a real choice: "Blue cup or green cup?" Wait, then stick with what they choose.|Confidence
+Name the feeling|2|Nothing|When something goes wrong, say it simply: "You're cross. The tower fell." Then offer a hug.|Emotional words
+My turn, your turn|5|Pot and spoon|Bang three times, say "your turn" and hand over the spoon. Keep turns very short.|Turn-taking
+Sleepy bunnies|5|Nothing|Lie down and pretend to sleep. Whisper "wake up, bunnies" and hop around together.|Calming down, joining in`},
+{id:"a2",t:"2–3",n:"Ages 2 to 3",mv:"Aim for at least 3 hours of movement spread across the day, as varied as you can.",mn:"What most children do by their third birthday",ms:"Calms within 10 minutes after you leave, such as at childcare|Notices other children and joins them to play|Has a back-and-forth conversation with you|Asks who, what, where or why questions|Says what is happening in a picture|Says their first name when asked|Is understood by others most of the time|Draws a circle when you show them how|Strings large items together|Puts on some clothes alone|Uses a fork",a:`Frog jumps|5|Nothing|Squat low and jump with both feet from "lily pad" to "lily pad" on the tiles.|Jumping
+Tape road|10|Masking tape|Stick a straight line, a zigzag and a curve on the floor. Walk, tiptoe and drive along them.|Balance
+Sock basketball|10|Socks, basket|Throw rolled socks into a basket. Take one step back after each goal.|Throwing, aim
+Bear, crab, snake|5|Nothing|Call an animal and move like it across the room. Let them call the next.|Strength, coordination
+Red light, green light|10|Nothing|Run on green, stop on red. Add yellow for slow motion.|Stopping, body control
+Sofa cushion course|15|Cushions, a chair|Crawl under, climb over, jump down. Go round it together first and keep the drops low.|Climbing, planning
+Homemade dough|20|Flour, salt, water|Mix 2 cups flour, 1 cup salt and enough water to bind. Squash, roll and poke. It is very salty, so no eating.|Hand strength
+Big threading|10|String, cardboard rings|Cut a cardboard roll into wide rings. Thread them on a string while you sit together. Put the string away after.|Two-hand coordination
+Peg the cloth|10|Clothes pegs, a box|Squeeze pegs open and clip them round the edge of a box.|Finger strength
+Paint with water|10|Brush or sponge, cup of water|Paint the wall or paving outside with water and watch it disappear.|Wrist control
+Snip the straw|10|Child scissors, paper strips|Sit together and make single snips in a thin strip of paper.|Scissor skills
+Draw a circle face|5|Paper, crayon|Draw a circle slowly: "round and stop." They try. Add eyes to every one.|Pencil control
+What's in the bag?|10|Bag, 5 objects|They reach in without looking and tell you how it feels before pulling it out.|Describing words
+Why walk|10|Nothing|Walk round the block and answer every "why?" Then ask one back.|Questions, vocabulary
+Tell me the picture|10|Any picture book|Ask "What is he doing?" on each page. Repeat their answer as a full sentence.|Sentences
+Silly mistakes|5|Nothing|Put a shoe on your head and say "This is my hat!" Let them explain the problem.|Explaining
+Two-step missions|5|Household things|"Get your cup and put it on the table." Make it a secret mission.|Following instructions
+Song with actions|5|Nothing|Sing any action song. Then let them invent the next action.|Memory, words
+Colour hunt|10|Nothing|Choose one colour and find five things. Put the small ones in a pile and count them.|Colours, counting
+Sort the washing|10|Clean laundry|Make piles for big and small, or yours and mine.|Sorting
+What's missing?|5|3 toys, a cloth|Line up three toys, cover them and take one away. Which one is gone?|Memory
+Shape walk|10|Nothing|Find circles, then squares, in the kitchen or street. Trace each with a finger.|Shapes
+Teddy queue|5|3 to 5 soft toys|Line toys up from smallest to biggest. Ask who is first and last.|Order, size
+Box becomes|15|Cardboard box|Give them an empty box and ask what it is today. Join in their story.|Imagination
+Toy clinic|10|Teddy, cloth|Teddy has a sore arm. Ask what might help and wrap it together.|Empathy
+Feelings freeze|5|Nothing|Call "happy", "cross", "scared" and freeze like a statue of each.|Naming feelings
+Smell the flower, blow the candle|3|Nothing|Hold up one finger. Breathe in to smell it, out to blow it. Five times.|Calming down
+Dress myself race|10|Clothes|They put on one thing alone while you count slowly. Cheer the try, not the speed.|Independence
+Set the table|5|Spoons and plates|Give them one spoon for each person to place. Name who each is for.|Helping, counting
+Tea party turns|10|Cups|Take turns pouring pretend tea and asking "Would you like some?"|Manners, sharing`},
+{id:"a3",t:"3–4",n:"Ages 3 to 4",mv:"Aim for at least 3 hours of movement a day, with 1 hour energetic enough to get them puffing.",mn:"What most children do by their fourth birthday",ms:"Pretends to be something else during play|Comforts others who are hurt or sad|Likes to be a helper|Says sentences with four or more words|Says some words from a song or rhyme|Talks about something from their day|Names a few colours|Tells what comes next in a story they know|Draws a person with three or more body parts|Catches a large ball most of the time|Unbuttons some buttons|Holds a crayon between fingers and thumb",a:`Stepping-stone river|10|Paper plates or chalk|Lay "stones" on grass or carpet. Jump across without falling in, then move them wider.|Jumping, planning
+Big ball catch|10|A large soft ball|Stand one big step apart and throw gently. Step back after three catches.|Catching
+One-foot flamingo|5|Nothing|Stand on one leg and count aloud. Swap legs. Can you beat five?|Balance
+Dragon's tail|10|A scarf|Tuck a scarf in your waistband as a tail. They chase and grab it, then swap.|Running, dodging
+Wheelbarrow walk|5|Nothing|Hold them at the thighs while they walk on their hands for a few steps on a soft floor.|Arm and core strength
+Musical cushions|10|Cushions, music|Dance until the music stops, then sit on a cushion. Remove one and share the rest.|Listening, control
+Cut the snake|10|Paper, child scissors|Draw a wiggly line and cut along it together to make a snake.|Cutting
+Draw my family|10|Paper, crayons|Ask for heads, bodies, arms and legs. Ask who each person is and write the names.|Drawing
+Pour your own|5|Small jug, cup|Put a little water in a jug and let them pour it into a cup over a tray.|Control, independence
+Button bag|5|An old shirt|Lay a shirt flat and practise undoing big buttons, starting at the bottom.|Buttons
+Nature collage|15|Leaves, glue|Collect fallen leaves and grass and stick them down as a picture.|Finger control
+Fold a fan|10|Paper|Fold paper forward and back, pressing each fold. Pinch one end and fan yourselves.|Folding
+Rose and thorn|5|Nothing|At supper, each person shares one good thing and one hard thing from the day.|Talking about the day
+Rhyme time|5|Nothing|Say "cat" and take turns finding rhymes. Nonsense words count.|Sound awareness
+Tell it wrong|10|Nothing|Tell a story they know but change things. They shout out the corrections.|Story memory
+I spy colours|5|Nothing|Use colours: "I spy something green." Then swap.|Describing
+Puppet chat|10|A sock|Put a sock on your hand. The puppet is shy and asks lots of questions.|Conversation
+First sound hunt|5|Nothing|"Find something that starts with mmm." Use the sound, not the letter name.|Early reading
+Count the stairs|3|Steps or tiles|Count aloud with each step. Go back down counting again.|Counting
+Pattern snack|10|Two kinds of soft food|Make a line: banana, cracker, banana, cracker. Ask what is next. Eat it sitting down.|Patterns
+Shadow play|10|A torch|Make shadows on the wall. Move closer and further. What changes?|Cause and effect
+Treasure map|15|Paper, pen, a toy|Draw a simple map of one room with an X and hide a toy there.|Space, symbols
+What floats?|15|Bowl of water, objects|Guess first, then test each object. Sort into floats and sinks. Empty the bowl after.|Predicting
+Odd one out|5|4 objects|Put out three spoons and a sock. Which doesn't belong? Ask why.|Sorting, reasoning
+Shop shop|15|Tins, bags|Set up a shop with kitchen tins. Take turns being customer and shopkeeper.|Pretend play, manners
+Feelings drawing|10|Paper, crayons|Draw four circles and make each a different feeling. Ask when they felt each one.|Emotional words
+Simple turn game|10|Socks, a bucket|Take one throw each. Practise saying "your turn" and "good try".|Turn-taking
+Kind job|10|Nothing|Choose one kind thing to do for someone today, like a drawing or watering a plant.|Kindness
+Quiet listening|3|Nothing|Close your eyes for one minute. Then tell each other every sound you heard.|Calm, focus
+Make my bed|5|Nothing|Straighten the blanket together and let them place the pillow and toy.|Responsibility`},
+{id:"a4",t:"4–5",n:"Ages 4 to 5",mv:"Aim for at least 3 hours of movement a day, with 1 hour energetic enough to get them puffing.",mn:"What most children do by their fifth birthday",ms:"Follows rules or takes turns in games|Sings, dances or acts for you|Does simple chores, like matching socks|Tells a story with at least two events|Keeps a conversation going for more than three exchanges|Recognises simple rhymes|Counts to 10|Names some numbers from 1 to 5|Uses time words like yesterday or tomorrow|Pays attention for 5 to 10 minutes|Writes some letters in their name|Buttons some buttons|Hops on one foot",a:`Real hopscotch|15|Chalk or tape, a stone|Draw eight squares. Throw the stone, hop over its square and pick it up on the way back.|Hopping, balance
+Obstacle race|15|Chairs, cushions, rope|Build it together: under, over, around, along. Time it, then try to beat it.|Coordination, planning
+Simon says|10|Nothing|Use big moves: hop, star jump, touch your toes. Only obey if Simon says.|Listening, control
+Throw, clap, catch|10|A soft ball|Throw it up, clap once, catch. Let it bounce first if that is too hard.|Catching
+Gallop and skip|5|Outdoor space|Gallop like a horse to a tree. Then try step-hop, step-hop for skipping.|Rhythm, coordination
+Line tightrope|5|Tape or a crack in the paving|Walk heel to toe along a line. Then go backwards, then carry a spoon with a ball of paper on it.|Balance
+Name in the tray|10|Tray, flour or sand|Spread a thin layer and write the first letters of their name with a finger. Shake and repeat.|Letter writing
+Paper chain|15|Paper, scissors, tape|Cut strips and loop them into a chain. Count the links.|Cutting
+Dress the chair|10|A buttoned shirt|Put a shirt on a chair and race to button it. Then do one they are wearing.|Buttons
+Pasta necklace|15|Large tube pasta, string|Thread pasta in a pattern. Keep it away from younger siblings.|Finger control
+Rubbings|10|Paper, crayon|Put a leaf or coin under paper and rub with the side of a crayon.|Pressure control
+Fold a hat|10|Newspaper|Fold a paper hat together, one step at a time. They press down each crease.|Folding, following steps
+Two-part story|10|Nothing|Ask "What happened first? Then what?" about their day. Write it down and read it back.|Storytelling
+Clap the name|5|Nothing|Clap the beats in family names and foods. Which has the most?|Syllables
+What am I?|10|Nothing|Give three clues: "I'm round, I bounce, I'm in the garden." Then they set one.|Describing
+Rhyming basket|10|5 objects|Say a rhyme for one object: "It rhymes with moon." They find the spoon.|Rhymes
+Yesterday, today, tomorrow|5|Nothing|Each say one thing for yesterday, today and tomorrow.|Time words
+Act the book|15|A favourite book|Read a story, share out the parts and act it. Swap roles.|Understanding stories
+Number hunt|15|Paper, pen|Hide the numbers 1 to 10 on bits of paper. Find them and put them in order.|Numbers
+Kitchen measuring|15|Cups, rice or water|How many small cups fill the big one? Guess, then count. Sweep up after.|Measuring
+Memory tray|10|6 objects, a cloth|Look for 20 seconds, cover it and name as many as you can.|Memory
+Build a bridge|15|Paper, two books, coins|Make a paper bridge between books. How many coins will it hold? Try folding it.|Problem solving
+Guess how many|5|Beans in a jar|Guess, then tip them out and count in groups. Who was closest?|Estimating
+Pattern clap|5|Nothing|Clap, clap, stamp. They copy and continue. Take turns inventing.|Patterns
+Feelings detective|10|A picture book|Pause at a face. How do they feel? How can you tell? What would help?|Empathy
+Balloon breath|3|Nothing|Hands on tummy. Breathe in to fill the pretend balloon, then let it hiss out slowly.|Calming down
+Family helper chart|10|Paper, crayons|Draw three small jobs they choose. Tick them off today.|Responsibility
+Cooperative drawing|10|One paper, crayons|Share one drawing. Each adds one thing in turn until it is finished.|Teamwork
+Family show|15|Nothing|Everyone performs one song, dance or joke. Practise clapping for each other.|Confidence
+Lose with a smile|10|A coin|Play heads or tails ten times. Practise saying "well done" whoever wins.|Coping with losing`},
+{id:"a5",t:"5–6",n:"Ages 5 to 6",mv:"Aim for an average of 60 minutes a day of active play that raises the heartbeat. Include running, jumping and climbing at least 3 days a week.",mn:"Skills many children build between 5 and 6",ms:"Skips or hops several times in a row|Catches a smaller ball|Cuts along a line|Writes their own name|Dresses themselves|Counts to 20 and beyond|Links letters to their sounds|Retells a story in order|Follows a three-step instruction|Plays a game with rules|Says how they feel and why",a:`Skipping rope snake|10|A rope|Wiggle the rope along the ground. They jump over without touching it. Later, swing it slowly.|Jumping, timing
+Ten of everything|10|Nothing|Ten star jumps, ten hops, ten frog jumps, ten toe touches. Rest and do it again.|Fitness
+Target throw|10|Socks, three buckets|Put buckets at different distances for 1, 2 and 3 points. Add up the score.|Throwing, adding
+Shadow tag|10|Sunshine|Catch someone by stepping on their shadow.|Running, dodging
+Crab football|10|A soft ball|Sit, lift your hips and walk on hands and feet. Kick the ball to score.|Core strength
+Balance yoga|10|Nothing|Tree, star, table, sleeping cat. Hold each for five slow breaths.|Balance, calm
+Paper plane test|15|Paper|Fold two planes and see which goes further. Change one fold and test again.|Folding, testing
+Cut-out shapes|15|Paper, scissors|Draw circles, squares and triangles, cut them out and make a robot.|Cutting
+Shoelace practice|10|A lace-up shoe|Put the shoe on the table facing them. Learn just the first knot today, loops tomorrow.|Tying
+Write a note|10|Paper, pencil|Write a short note to someone in the family. Sound out words and don't fuss over spelling.|Writing
+Finger gym|5|Coins|Pick up coins one at a time and hide them in the same hand. How many can you hold?|Finger strength
+Thumb-print animals|10|Washable marker, paper|Colour a thumb, press it on paper and turn each print into an animal.|Drawing control
+Story stones|15|5 scraps of paper|Draw five simple pictures, turn them over and tell a story using each.|Storytelling
+Sound swap|5|Nothing|Say "cat". Change the c to h. What is it now? Keep swapping.|Reading sounds
+Three-step mission|5|Nothing|"Touch the door, spin twice, bring me a spoon." They repeat it back first.|Listening
+Interview me|10|A spoon microphone|They ask three questions, then you interview them.|Asking questions
+Label the room|15|Paper, tape|Write labels like door, bed and lamp, and stick them up together.|Reading words
+Opposites catch|5|Rolled socks|Throw and say "hot". The catcher says "cold" and sends a new word back.|Vocabulary
+Number bonds hands|5|Nothing|Hold up some fingers. How many more make ten? Go faster.|Adding
+Dice race|10|One dice, paper|Roll and add each turn. First to 20 wins.|Counting, adding
+Sound map|10|Paper, pencil|Sit outside with an X in the middle of the page. Draw each sound where it came from.|Observation
+Shape hunt tally|10|Paper, pencil|Tally every circle, square and triangle in one room. Which has most?|Data
+Melt race|15|Ice cubes, plates|Put ice in the sun, the shade and a closed hand. Guess which melts first.|Predicting
+Pairs game|15|Paper, pen|Draw six matching pairs on paper squares. Turn over two at a time to find them.|Memory
+Worry box|10|A small box, paper|Draw a worry, post it and talk about it together if they want to.|Coping
+Compliment circle|5|Nothing|Each person says one kind thing about the person next to them.|Kindness
+Fix-it talk|10|Two toys|Two toys want the same seat. Ask for three ways to solve it and act out the best.|Solving conflict
+Make a snack|15|Bread, soft filling|They wash hands, spread, cut with a butter knife and serve someone else.|Independence
+Brave ladder|10|Paper, pen|Choose something a bit scary. Draw three tiny steps and try the first.|Courage
+Team tower|10|Cups or boxes|Build one tower together without talking. Then talk about what worked.|Teamwork`},
+{id:"a6",t:"6–7",n:"Ages 6 to 7",mv:"Aim for an average of 60 minutes a day of active play that raises the heartbeat. Include running, jumping and climbing at least 3 days a week.",mn:"Skills many children build between 6 and 7",ms:"Throws and catches with control|Jumps a turning rope|Ties shoelaces or is close|Writes simple sentences|Reads short simple books|Adds and subtracts small numbers|Tells the days of the week in order|Explains the rules of a game|Copes with losing, with some help|Takes care of small daily jobs|Makes and keeps friends",a:`Rope count|10|A skipping rope|Count how many jumps in a row. Write down today's best and beat it tomorrow.|Stamina, rhythm
+Wall ball|10|A bouncy ball, a wall|Throw, clap and catch. Add a spin or a one-hand catch each round.|Hand-eye coordination
+Alphabet workout|10|Nothing|Give each letter a move, then spell your name with your body.|Fitness, spelling
+Capture the sock|15|Socks|Each side guards five socks. Sneak across, steal one and get home untagged.|Agility, strategy
+Plank challenges|5|Nothing|Hold a plank for ten seconds. Then high-five each other while holding it.|Core strength
+Commando crawl|10|String, chairs|Tie string low between chairs and crawl under without touching. Take it down after.|Strength, control
+Lace race|10|Lace-up shoes|Tie and untie both shoes three times. Beat your own time.|Tying
+Origami boat|15|Square or plain paper|Fold a simple boat together, then float it in the basin.|Precise folding
+Tiny book|20|Paper, pencil|Fold paper into a small book. Write one sentence and a picture per page.|Writing
+Finger knitting|15|Wool or strips of old T-shirt|Weave wool in and out of four fingers, then lift the lower loops over. Keep it loose.|Dexterity
+Symmetry drawing|10|Paper, pencil|Fold a page and draw half a butterfly up to the line. They draw the other half.|Pencil control
+Card flick|10|Playing cards, a hat|Flick or drop cards into a hat from two steps away.|Wrist control
+One-word story|10|Nothing|Tell a story taking turns to say one word each.|Grammar, listening
+Word ladder|10|Paper, pencil|Change one letter at a time: cat, cot, dot, dog.|Spelling
+Twenty questions|10|Nothing|Think of an animal. Only yes or no answers are allowed.|Questioning
+Read to a toy|10|A book|They read aloud to a toy or sibling. Help only when they ask.|Reading fluency
+Teach me|10|Nothing|They teach you a game or fact. Ask questions like a real pupil.|Explaining
+Joke time|5|Nothing|Invent three knock-knock jokes and tell them to the family.|Wordplay
+Make 20|10|Playing cards|Deal five number cards. Find any that add up to 10, then 20.|Mental maths
+Shop change|15|Coins, tins|Price five items. Give them coins to pay and work out the change.|Money
+Paper tower|15|5 sheets of paper|Build the tallest tower with only paper. Which shape is strongest?|Engineering
+Clock hunt|5|A clock|Ask the time at three points in the day and draw the hands.|Telling time
+Measure the house|15|String or a ruler|Guess the length of the bed, table and door, then measure.|Measuring
+Code the robot|10|Nothing|You're a robot. They give exact commands to get you across the room.|Sequencing
+Gratitude three|5|Nothing|Name three good things from today, however small.|Positive reflection
+Mood weather|5|Paper, crayons|Draw how you feel as weather. Explain the picture if you like.|Naming feelings
+Secret kindness|10|Nothing|Do something kind for someone without being caught.|Kindness
+Family meeting|10|Nothing|Let them chair a short meeting to choose a weekend activity. Everyone speaks once.|Speaking up
+Try again story|5|Nothing|Share something you failed at and what you did next. Ask for theirs.|Resilience
+Pack my own bag|10|School bag|They make a picture checklist and pack for tomorrow without help.|Responsibility`},
+{id:"a7",t:"7–8",n:"Ages 7 and 8",mv:"Aim for an average of 60 minutes a day of activity that raises the heartbeat. Include strength play like climbing at least 3 days a week. This group runs up to the 9th birthday.",mn:"Skills many children build at 7 and 8",ms:"Moves with good balance in sports and games|Writes neatly enough for others to read|Uses simple tools, like a ruler or peeler, with help|Reads a chapter book or longer story|Writes a short story or report|Knows some times tables|Tells the time|Plans a small task and finishes it|Sees another person's point of view|Works in a team|Manages a morning routine with few reminders",a:`Circuit captain|15|A timer|They design five stations, 30 seconds each, and coach the family through twice.|Fitness, leadership
+Cartwheel lines|10|Grass, chalk line|Start with hands down and small hops over a line. Grow into a cartwheel.|Strength, coordination
+Juggle two|10|Rolled socks|Throw one in an arc and throw the second when the first peaks. Catch, catch.|Coordination
+Spider wall|5|A clear wall|Hands on the floor, walk feet a little way up the wall and hold. Stay close by.|Upper body strength
+Cone dribble|10|A ball, shoes|Weave a ball between a line of shoes with feet, then hands. Time it.|Ball control
+Adventure walk|30|Nothing|They choose left or right at each corner. Jog every second block, and do it with an adult.|Stamina, direction
+Sew a button|15|Needle, thread, button|Sit together and sew one button on scrap fabric. Put the needle away after.|Dexterity
+Secret code letter|15|Paper, pencil|Make a symbol for each letter and write a coded message.|Writing, precision
+String figures|10|A loop of string|Learn cat's cradle together, one move at a time.|Finger coordination
+Comic strip|20|Paper, pencil, ruler|Rule six boxes and draw a story with speech bubbles.|Drawing, ruler use
+Help me chop|15|Soft veg, small knife|Show the claw grip with fingertips tucked in. They slice cucumber while you supervise.|Knife skills
+Coin spin league|10|Coins|Who can spin a coin the longest? Try the other hand.|Fine control
+News reporter|15|Paper, pencil|Write and present a two-minute bulletin about your home today.|Writing, speaking
+Would you rather?|10|Nothing|Ask a silly question. Everyone must give two reasons.|Reasoning aloud
+Word of the day|5|A book|Find a new word, guess the meaning, then use it three times today.|Vocabulary
+Story dice|15|One dice, paper|List six heroes, places and problems. Roll three times and tell the story.|Storytelling
+Back-to-back drawing|10|Paper, pencils|Describe a simple picture while the other draws it without looking.|Clear instructions
+Read and predict|15|A chapter book|Read a chapter, then each write what will happen next.|Comprehension
+Times-table jump|10|Chalk or paper numbers|Call "3 times 4". They jump to the answer.|Multiplication
+Budget chef|20|A shop leaflet or prices|Plan supper for the family within a set amount. Add it up.|Money, planning
+Egg drop|20|Egg, paper, tape|Build protection so an egg survives a drop from table height. Wash hands after.|Engineering
+Logic liar|10|Nothing|Tell two truths and one lie. Others ask questions to find it.|Reasoning
+Invent a board game|30|Paper, dice, coins|Draw the path, write three rules and play it. Fix what doesn't work.|Design thinking
+Fraction snack|10|A sandwich or fruit|Cut into halves, quarters and eighths. Is two quarters the same as a half?|Fractions
+Other shoes|10|Nothing|Think of a recent argument. Each person tells it from the other's side.|Perspective
+Goal of the week|10|Paper, pencil|Choose one small goal and write the first two steps. Do step one now.|Planning
+Calm kit|15|A box|Collect five things that help when you're upset: a book, a song list, a squeezy sock.|Self-regulation
+Thank-you letter|15|Paper, pencil|Write to someone who helped you and say exactly what they did.|Gratitude
+Run the breakfast|20|Breakfast things|They plan, set out and serve a no-cook breakfast, then clear up.|Responsibility
+Good sport match|15|Cards|Play best of three. One point for winning and one for kind words.|Sportsmanship`},
+{id:"a9",t:"9+",n:"Ages 9 and up",mv:"Aim for an average of 60 minutes a day of activity that raises the heartbeat. Include strength work like push-ups or climbing at least 3 days a week.",mn:"Skills many children build from 9 onwards",ms:"Keeps up in a sport or active hobby|Does bodyweight exercises with good form|Cooks a simple meal with supervision|Reads for pleasure|Argues a point with reasons|Uses fractions and decimals in real life|Plans homework or a project over several days|Manages a small amount of money|Knows basic online safety rules|Handles disagreements with friends|Asks for help when something is wrong",a:`Deck of fitness|15|Playing cards|Hearts are squats, clubs star jumps, spades push-ups, diamonds sit-ups. Turn ten cards and do each number.|Strength, stamina
+Beat the clock run|15|A timer, outdoor space|Set a short safe loop and time it. Rest, then try to match it.|Endurance
+Juggle three|15|3 rolled socks|Start with two, then add the third. Stand facing a bed so drops are easy.|Coordination, patience
+Stretch and hold|10|Nothing|Hold calf, hamstring, hip and shoulder stretches for 20 seconds each. No bouncing.|Flexibility
+Trick shot video|20|Ball or socks, a bucket|Plan one trick shot and keep trying until it works. Filming it is optional.|Aim, persistence
+Choreograph it|20|Music|Make up a 30-second routine and teach it to someone.|Rhythm, memory
+Cook one dish|30|Eggs or pasta|They lead and you supervise the stove. Write the recipe in their own words.|Life skills
+Hand lettering|15|Paper, pen|Design your name in three styles: block, bubble and shadow.|Pen control
+Repair job|20|Needle, thread|Mend a hole or seam with a running stitch.|Sewing
+Origami crane|20|Square paper|Follow the folds slowly. The first will be wonky, so make a second.|Precision
+Still-life sketch|20|Pencil, paper, 3 objects|Draw the outlines, then shade the side away from the light.|Observation, drawing
+Card shuffle|10|Playing cards|Learn an overhand shuffle, then a riffle. Finish with one simple card trick.|Dexterity
+Two-minute debate|15|Nothing|Choose a light topic like homework or pets. Argue one side, then switch.|Reasoning, speaking
+Interview an elder|30|Paper or phone|Prepare five questions for a grandparent or neighbour you know. Write down the best answer.|Interviewing, listening
+Six-word story|10|Paper, pencil|Write a whole story in exactly six words. Share and compare.|Concise writing
+New-language five|10|Nothing|Learn five useful phrases in another language and use them all day.|Languages
+Book pitch|10|A book|Convince the family to read a book in 60 seconds without spoiling the ending.|Persuasion
+Fact or opinion|10|A news article you choose|Find three facts and three opinions. How would you check one fact?|Critical reading
+Plan a day trip|30|Paper, pencil|Plan times, transport and costs for a real outing within a budget.|Planning, maths
+24 game|10|Playing cards|Deal four number cards. Use add, subtract, multiply or divide to make 24. Some hands won't work.|Mental maths
+Paper bridge contest|20|Paper, tape, coins|Span 20 cm with two sheets. Whose holds the most coins?|Engineering
+Map it|20|Paper, ruler|Draw your room to scale with 1 cm for each 20 cm.|Scale, measuring
+Strategy match|20|Chess, draughts or paper|Play a strategy game. Afterwards, find the move that changed it.|Thinking ahead
+Data detective|20|Paper, pencil|Ask a question, survey five people and draw a graph of the answers.|Data
+Journal five|5|Paper, pencil|Write for five minutes: what went well, what was hard, what's next. It stays private.|Self-awareness
+What would you do?|10|Nothing|Talk through one: a friend is left out, or a stranger messages you online. Who could you tell?|Judgement, safety
+Teach a younger child|15|Nothing|Choose an idea from a younger age group here and run it for a sibling or cousin.|Patience, leadership
+Money jars|15|3 jars or envelopes|Label them spend, save and give. Decide how to split any pocket money.|Managing money
+Box breathing|5|Nothing|In for four, hold for four, out for four, hold for four. Do it five times. Stop if dizzy.|Managing stress
+Own a job|20|Nothing|Take over one household job for the week and decide how and when to do it.|Responsibility`}];
+for(const g of G){g.ms=g.ms.split("|");const L=g.a.trim().split("\n").map(l=>{const[n,m,need,how,b]=l.split("|");return{n,m,need,how,b}});g.a=[0,1,2,3,4].map(k=>L.slice(k*6,k*6+6))}
+const $=i=>document.getElementById(i),ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${SK[k][1]}</svg>`;
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+let ls={};try{ls=JSON.parse(localStorage.getItem("hopscotch")||"{}")}catch(e){}
+let S=ls.S||{},gi=Math.max(0,G.findIndex(g=>g.id===(ls.g||"a3"))),view="today",filt=-1,free=false,now=key(new Date()),day=new Date();
+const keep=()=>{try{localStorage.setItem("hopscotch",JSON.stringify({S,g:G[gi].id}))}catch(e){}};
+// Saved data: log-<group>-<yyyy-mm> {days:{dd:{done:{skill:bool},swap:{skill:n}}}}, ms-<group> {t:{index:bool}}
+let col=null,loaded=false,ops=[];const dirty=new Set(),busy=new Set();
+const apply=(o,[id,path,v])=>{const c=o[id]=JSON.parse(JSON.stringify(o[id]||{}));let p=c;path.slice(0,-1).forEach(k=>p=p[k]=p[k]||{});p[path.at(-1)]=v};
+const put=(id,path,v)=>{const op=[id,path,v];apply(S,op);keep();if(loaded){dirty.add(id);flush(id)}else ops.push(op);draw()};
+async function flush(id){if(busy.has(id)||!dirty.has(id))return;busy.add(id);dirty.delete(id);let ok=true;
+ try{await col.doc(id).set(S[id]);$("msg").textContent=""}catch(e){ok=false;dirty.add(id);$("msg").textContent="Your last tick is saved on this phone only. It will try again with your next tick."}
+ busy.delete(id);if(ok&&dirty.has(id))flush(id)}
+async function connect(){try{const[db,user]=await Promise.all([claude.use("db"),claude.use("user")]);if(!db||!user)return;const id=await user.id();if(!id)return;col=db.collection("data/users/"+id);
+ col.onSnapshot(q=>{if(q.metadata.fromCache)return;const R={};q.docs.forEach(d=>R[d.id]=d.data());
+  for(const k of [...dirty,...busy])if(S[k])R[k]=S[k];
+  const mine=ops;ops=[];mine.forEach(o=>{apply(R,o);dirty.add(o[0])});S=R;loaded=true;keep();draw();[...dirty].forEach(flush)},()=>{loaded=false})}catch(e){}}
+const lid=d=>"log-"+G[gi].id+"-"+key(d).slice(0,7),dd=d=>key(d).slice(8);
+const rec=d=>S[lid(d)]?.days?.[dd(d)]||{};
+const pick=(d,k)=>{const n=Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return(n+k*Math.floor(n/6)+(+rec(d).swap?.[k]||0))%6};
+const count=d=>[0,1,2,3,4].filter(k=>rec(d).done?.[k]).length;
+const card=(a,k,x="")=>`<span class="tag" style="background:var(--c${k})">${ic(k)}${SK[k][0]}</span><h3>${a.n}</h3><p class="meta">${a.m} min. You need: ${a.need[0].toLowerCase()+a.need.slice(1)}</p><p>${a.how}</p><p class="meta"><b>Builds:</b> ${a.b[0].toLowerCase()+a.b.slice(1)}</p>${x}`;
+function draw(){const g=G[gi];
+ document.querySelectorAll("#ages button").forEach((b,i)=>b.setAttribute("aria-pressed",i===gi));
+ document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===view));
+ for(const v of["today","ideas","miles"])$("v-"+v).hidden=v!==view;
+ const mon=new Date(day.getFullYear(),day.getMonth(),day.getDate()-(day.getDay()+6)%7);
+ $("week").innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i),c=count(d);return`<button data-d="${i}" aria-pressed="${key(d)===key(day)}" aria-label="${d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}, ${c} of 5 done">${"MTWTFSS"[i]}<b>${d.getDate()}</b>${c?c+"/5":key(d)===now?"today":"&nbsp;"}</button>`}).join("");
+ const r=rec(day),A=[0,1,2,3,4].map(k=>g.a[k][pick(day,k)]),c=count(day);
+ $("court").innerHTML=A.map((a,k)=>`<button class="sq${r.done?.[k]?" done":""}" data-j="${k}" style="background:var(--c${k})"><span>${ic(k)}${SK[k][0]}</span><strong>${a.n}</strong></button>`).join("")+`<div class="home${c===5?" full":""}">${c===5?"Home! All five done":c?c+" of 5 done":"Hop to any square"}</div>`;
+ $("dayh").textContent=(key(day)===now?"Today":day.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}))+", "+g.n[0].toLowerCase()+g.n.slice(1);
+ $("move").textContent=g.mv;
+ $("acts").innerHTML=A.map((a,k)=>{const on=!!r.done?.[k];return`<article class="act" id="act${k}">${card(a,k,`<div class="row"><button class="btn${on?" on":""}" data-done="${k}" aria-pressed="${on}">${on?"Done ✓":"Mark done"}</button>${on?"":`<button class="btn" data-swap="${k}">Swap idea</button>`}</div>`)}</article>`}).join("");
+ $("ih").textContent="All ideas, "+g.n[0].toLowerCase()+g.n.slice(1);
+ $("fl").innerHTML=["All",...SK.map(s=>s[0])].map((t,i)=>`<button data-f="${i-1}" aria-pressed="${filt===i-1}">${t}</button>`).join("")+`<button data-free aria-pressed="${free}">Nothing needed</button>`;
+ $("list").innerHTML=g.a.flatMap((l,k)=>filt<0||filt===k?l.filter(a=>!free||a.need==="Nothing").map(a=>`<article class="act">${card(a,k)}</article>`):[]).join("")||"<p>Every idea here needs a small household item. Turn off “Nothing needed” to see them.</p>";
+ const t=S["ms-"+g.id]?.t||{},n=g.ms.filter((_,i)=>t[i]).length;
+ $("mh").textContent=g.mn;$("mn").textContent=`${n} of ${g.ms.length} ticked. Tick what you have seen your child do.`;
+ $("ml").innerHTML=g.ms.map((m,i)=>`<label class="ms"><input type="checkbox" id="ms${i}" ${t[i]?"checked":""}><span>${m}</span></label>`).join("")}
+const refocus=s=>document.querySelector(s)?.focus({preventScroll:true});
+$("ages").innerHTML=G.map((g,i)=>`<button data-g="${i}">${g.t}</button>`).join("");
+$("ages").onclick=e=>{const b=e.target.closest("button");if(b){gi=+b.dataset.g;keep();draw()}};
+$("nav").onclick=e=>{const b=e.target.closest("button");if(b){view=b.dataset.v;draw();scrollTo(0,0)}};
+$("week").onclick=e=>{const b=e.target.closest("button");if(b){day=new Date(day.getFullYear(),day.getMonth(),day.getDate()-(day.getDay()+6)%7+ +b.dataset.d);draw();refocus(`[data-d="${b.dataset.d}"]`)}};
+$("court").onclick=e=>{const b=e.target.closest("button");if(b)$("act"+b.dataset.j).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
+$("acts").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.done??b.dataset.swap,r=rec(day);
+ if(b.dataset.done)put(lid(day),["days",dd(day),"done",k],!r.done?.[k]);else put(lid(day),["days",dd(day),"swap",k],((+r.swap?.[k]||0)+1)%6);
+ refocus(b.dataset.done?`[data-done="${k}"]`:`[data-swap="${k}"]`)};
+$("fl").onclick=e=>{const b=e.target.closest("button");if(!b)return;if("free"in b.dataset)free=!free;else filt=+b.dataset.f;draw();refocus("free"in b.dataset?"[data-free]":`[data-f="${filt}"]`)};
+$("ml").onchange=e=>{const i=e.target.id.slice(2);put("ms-"+G[gi].id,["t",i],e.target.checked);refocus("#ms"+i)};
+document.addEventListener("visibilitychange",()=>{const k=key(new Date());if(!document.hidden&&k!==now){now=k;day=new Date();draw()}});
+draw();{const b=document.querySelector("#ages [aria-pressed=true]");$("ages").scrollLeft=b.offsetLeft-$("ages").offsetLeft-60}
+if(window.claude?.use)connect();
+}
+</script></body></html>
