@@ -29,7 +29,7 @@ h1{font-size:32px;font-weight:800;color:#ffcbdf}
 .ages button{flex:none;border:2px solid #fff;background:none;color:#fff;border-radius:999px;padding:0 15px;font-weight:800;white-space:nowrap}
 .ages button[aria-pressed=true]{background:#ffcbdf;border-color:#ffcbdf;color:#2f3d6b}
 </style>
-<header><div class="in"><h1>Come This Way: Play</h1><div class="ages" id="ages" role="group" aria-label="Child's age"></div></div></header>
+<header><div class="in"><div class="brand"><img class="pic wave-pic" src="assets/images/waving.webp" alt="The two boys smile and wave hello." width="280" height="280" decoding="async" fetchpriority="high"><h1>Come This Way: Play</h1></div><div class="ages" id="ages" role="group" aria-label="Child's age"></div></div></header>
 <main>
 <section id="v-today">
 <style>
@@ -61,7 +61,7 @@ h1{font-size:32px;font-weight:800;color:#ffcbdf}
 @media(min-width:860px){.today{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);max-width:1240px;margin:auto}.top{background:none;padding:0}#v-today{background:linear-gradient(90deg,var(--court) 50%,var(--bg) 50%)}.today>.top{background:var(--court);padding-block:8px 32px}.today>.plan{background:var(--bg);padding-inline:36px}.stick{position:sticky;top:12px}}
 </style>
 <div class="today"><div class="top"><div class="in stick"><div class="week" id="week" role="group" aria-label="Day"></div><div class="court" id="court"></div></div></div>
-<div class="plan in"><h2 id="dayh" style="font-size:28px"></h2><p class="note" id="move"></p><div id="acts"></div><p id="msg" role="status"></p></div></div>
+<div class="plan in"><h2 id="dayh" style="font-size:28px"></h2><div id="cheer" class="cheer" hidden aria-live="polite"></div><p class="note" id="move"></p><div id="acts"></div><p id="msg" role="status"></p></div></div>
 </section>
 <section id="v-ideas" hidden>
 <style>
@@ -72,7 +72,7 @@ h1{font-size:32px;font-weight:800;color:#ffcbdf}
 .fl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 @media(min-width:800px){#list{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}}
 </style>
-<div class="in pad"><h2 id="ih"></h2><div class="fl" id="fl" role="group" aria-label="Filter ideas"></div><div id="list"></div></div>
+<div class="in pad"><div class="page-head"><img class="pic ideas-pic" src="assets/images/sitting.webp" alt="The two boys sit together to look through the play ideas." width="361" height="280" decoding="async" loading="lazy"><h2 id="ih"></h2></div><div class="fl" id="fl" role="group" aria-label="Filter ideas"></div><div id="list"></div></div>
 </section>
 <section id="v-miles" hidden>
 <style>
@@ -83,7 +83,7 @@ h1{font-size:32px;font-weight:800;color:#ffcbdf}
 .src{color:var(--soft);font-size:14px;max-width:70ch}a{color:inherit}
 </style>
 <div class="in pad"><h2 id="mh"></h2><p class="note" id="mn"></p><div id="ml"></div>
-<div class="help"><p><b>Children develop at their own pace.</b> This list is for noticing and encouraging. It cannot diagnose anything.</p><p>If your child is missing a milestone, has lost a skill they once had, or something worries you, speak to your doctor or clinic now rather than waiting. For a baby born more than 3 weeks early, use corrected age.</p></div>
+<div class="help"><img class="pic help-pic" src="assets/images/hugging.webp" alt="The two brothers hug." width="194" height="280" decoding="async" loading="lazy"><div><p><b>Children develop at their own pace.</b> This list is for noticing and encouraging. It cannot diagnose anything.</p><p>If your child is missing a milestone, has lost a skill they once had, or something worries you, speak to your doctor or clinic now rather than waiting. For a baby born more than 3 weeks early, use corrected age.</p></div></div>
 <p class="src">Milestones up to age 5 are shortened from the <a href="https://www.cdc.gov/act-early/milestones/index.html">CDC checklists</a>, which list what at least 75% of children can do by that age. Movement goals follow World Health Organization guidelines. The CDC has no checklists after 5, so from there the lists are common skills to practise. The activities are general play ideas, not therapy.</p></div>
 </section>
 </main>
@@ -93,6 +93,38 @@ nav button{flex:1;max-width:200px;border:0;background:none;border-radius:12px;fo
 nav button[aria-pressed=true]{background:#ffcbdf;color:#2f3d6b}
 </style>
 <nav id="nav" aria-label="Views"><button data-v="today">Today</button><button data-v="ideas">All ideas</button><button data-v="miles">Milestones</button></nav>
+<style>
+.pic{display:block;height:auto;max-width:100%}
+.brand{display:flex;align-items:center;gap:8px}
+.brand h1{flex:1;min-width:0;font-size:clamp(22px,5.8vw,34px)}
+.wave-pic{height:clamp(46px,13vw,56px);width:auto;flex:none}
+.home{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:4px 12% 10px}
+.home-pic{height:52px;width:auto;max-width:72%}
+.move-pic{height:52px;width:auto;flex:none}
+#move{display:flex;align-items:center;gap:8px}
+#move span{flex:1}
+.act-kicker{display:flex;align-items:center;justify-content:flex-start;gap:8px}
+.act-pic{height:64px;width:auto;max-width:46%;flex:none}
+.cheer{display:flex;align-items:center;gap:8px;background:#ffcbdf;color:#2f3d6b;border-radius:20px;padding:6px 14px 6px 8px;margin:0 0 12px}
+.cheer p{margin:0;font:800 18px/1.2 "Baloo 2",Nunito,sans-serif}
+.cheer-pic{height:56px;width:auto;flex:none}
+.page-head{display:flex;align-items:center;gap:12px;margin-bottom:2px}
+.page-head h2{margin:0}
+.ideas-pic{height:80px;width:auto;flex:none}
+.help{display:flex;gap:14px;align-items:center}
+.help-pic{height:108px;width:auto;flex:none}
+@media(max-width:560px){.help{flex-direction:column;align-items:flex-start}.help-pic{height:88px}.ideas-pic{height:72px}}
+@media(min-width:860px){
+ .brand{gap:12px}
+ .brand h1{font-size:36px}
+ .wave-pic{height:84px}
+ .home{padding:8px 14% 14px}
+ .home-pic{height:80px}
+ .move-pic{height:72px}
+ .act-pic{height:76px;max-width:130px}
+ .ideas-pic{height:100px}
+}
+</style>
 <script>
 {
 const SK=[["Big moves",'<path d="M4 20l5-5 1-5 4 3 1 6M10 10l5-3 4 3"/><circle cx="16" cy="3.5" r="1.8"/>'],["Busy hands",'<path d="M7 12V6a1.5 1.5 0 013 0v5-7a1.5 1.5 0 013 0v7-5.500a1.500 1.500 0 013 0V13l1.500-2a1.500 1.500 0 012.500 1.500L17 19q-1.500 2-4 2h-1q-3 0-5-3l-3-4.500a1.500 1.500 0 012.500-1.500z"/>'],["Talking",'<path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M8 8.500h8M8 12h5"/>'],["Thinking",'<path d="M9 18h6M10 21h4M8.500 15a6.500 6.500 0 117 0v1h-7z"/>'],["Feelings",'<path d="M12 20S3 14.500 3 8.500A4.500 4.500 0 0112 7a4.500 4.500 0 019 1.500C21 14.500 12 20 12 20z"/>']];
@@ -400,6 +432,22 @@ Box breathing|5|Nothing|In for four, hold for four, out for four, hold for four.
 Own a job|20|Nothing|Take over one household job for the week and decide how and when to do it.|Responsibility`}];
 for(const g of G){g.ms=g.ms.split("|");const L=g.a.trim().split("\n").map(l=>{const[n,m,need,how,b]=l.split("|");return{n,m,need,how,b}});g.a=[0,1,2,3,4].map(k=>L.slice(k*6,k*6+6))}
 const $=i=>document.getElementById(i),ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${SK[k][1]}</svg>`;
+const PIC={
+ jumping:["assets/images/jumping.webp","The little boy and his older brother jump with their arms up.",268,280],
+ walking:["assets/images/walking.webp","The two boys walk along together, smiling.",281,280],
+ sitting:["assets/images/sitting.webp","The two boys sit side by side, smiling.",361,280],
+ waving:["assets/images/waving.webp","The two boys smile and wave hello.",280,280],
+ laughing:["assets/images/laughing.webp","The two boys laugh with their eyes closed.",279,280],
+ running:["assets/images/running.webp","The two boys run, the little one racing ahead.",319,280],
+ thinking:["assets/images/thinking.webp","The two boys think, with a thought cloud over the little one.",231,280],
+ talking:["assets/images/talking.webp","The little boy talks while his older brother listens and smiles.",288,280],
+ hugging:["assets/images/hugging.webp","The two brothers hug.",194,280],
+ "high-five":["assets/images/high-five.webp","The two boys smile and give each other a high five.",302,280],
+ balancing:["assets/images/balancing.webp","The two boys balance on one foot with their arms out.",386,280]
+};
+const pic=(id,cls,alt)=>{const[src,def,w,h]=PIC[id];return `<img class="pic ${cls||""}" src="${src}" alt="${alt||def}" width="${w}" height="${h}" decoding="async">`};
+// Big moves, talking and thinking use the picture that matches the skill name. Busy hands and feelings have no matching picture.
+const SKILLPIC=["jumping","","talking","thinking",""];
 const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 let ls={};try{ls=JSON.parse(localStorage.getItem("hopscotch")||"{}")}catch(e){}
 let S=ls.S||{},gi=Math.max(0,G.findIndex(g=>g.id===(ls.g||"a3"))),view="today",filt=-1,free=false,now=key(new Date()),day=new Date();
@@ -419,7 +467,7 @@ const lid=d=>"log-"+G[gi].id+"-"+key(d).slice(0,7),dd=d=>key(d).slice(8);
 const rec=d=>S[lid(d)]?.days?.[dd(d)]||{};
 const pick=(d,k)=>{const n=Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return(n+k*Math.floor(n/6)+(+rec(d).swap?.[k]||0))%6};
 const count=d=>[0,1,2,3,4].filter(k=>rec(d).done?.[k]).length;
-const card=(a,k,x="")=>`<span class="tag" style="background:var(--c${k})">${ic(k)}${SK[k][0]}</span><h3>${a.n}</h3><p class="meta">${a.m} min. You need: ${a.need[0].toLowerCase()+a.need.slice(1)}</p><p>${a.how}</p><p class="meta"><b>Builds:</b> ${a.b[0].toLowerCase()+a.b.slice(1)}</p>${x}`;
+const card=(a,k,x="",withPic=false)=>{const id=withPic&&SKILLPIC[k],img=id?pic(id,"act-pic"):"";return `<div class="act-kicker"><span class="tag" style="background:var(--c${k})">${ic(k)}${SK[k][0]}</span>${img}</div><h3>${a.n}</h3><p class="meta">${a.m} min. You need: ${a.need[0].toLowerCase()+a.need.slice(1)}</p><p>${a.how}</p><p class="meta"><b>Builds:</b> ${a.b[0].toLowerCase()+a.b.slice(1)}</p>${x}`};
 function draw(){const g=G[gi];
  document.querySelectorAll("#ages button").forEach((b,i)=>b.setAttribute("aria-pressed",i===gi));
  document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===view));
@@ -427,10 +475,20 @@ function draw(){const g=G[gi];
  const mon=new Date(day.getFullYear(),day.getMonth(),day.getDate()-(day.getDay()+6)%7);
  $("week").innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i),c=count(d);return`<button data-d="${i}" aria-pressed="${key(d)===key(day)}" aria-label="${d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}, ${c} of 5 done">${"MTWTFSS"[i]}<b>${d.getDate()}</b>${c?c+"/5":key(d)===now?"today":"&nbsp;"}</button>`}).join("");
  const r=rec(day),A=[0,1,2,3,4].map(k=>g.a[k][pick(day,k)]),c=count(day);
- $("court").innerHTML=A.map((a,k)=>`<button class="sq${r.done?.[k]?" done":""}" data-j="${k}" style="background:var(--c${k})"><span>${ic(k)}${SK[k][0]}</span><strong>${a.n}</strong></button>`).join("")+`<div class="home${c===5?" full":""}">${c===5?"Home! All five done":c?c+" of 5 done":"Hop to any square"}</div>`;
+ const homeId=c===5?"high-five":"balancing";
+ const homeAlt=c===5?"The two boys give each other a high five because all five activities are done.":"The two boys balance on one foot, ready to hop the court.";
+ const homeLabel=c===5?"Home! All five done":c?c+" of 5 done":"Hop to any square";
+ $("court").innerHTML=A.map((a,k)=>`<button class="sq${r.done?.[k]?" done":""}" data-j="${k}" style="background:var(--c${k})"><span>${ic(k)}${SK[k][0]}</span><strong>${a.n}</strong></button>`).join("")+`<div class="home${c===5?" full":""}">${pic(homeId,"home-pic",homeAlt)}<span>${homeLabel}</span></div>`;
  $("dayh").textContent=(key(day)===now?"Today":day.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}))+", "+g.n[0].toLowerCase()+g.n.slice(1);
- $("move").textContent=g.mv;
- $("acts").innerHTML=A.map((a,k)=>{const on=!!r.done?.[k];return`<article class="act" id="act${k}">${card(a,k,`<div class="row"><button class="btn${on?" on":""}" data-done="${k}" aria-pressed="${on}">${on?"Done ✓":"Mark done"}</button>${on?"":`<button class="btn" data-swap="${k}">Swap idea</button>`}</div>`)}</article>`}).join("");
+ const moveId=["b0","b6","a1","a2"].includes(g.id)?"walking":"running";
+ const moveSpan=document.createElement("span");
+ moveSpan.textContent=g.mv;
+ $("move").innerHTML=pic(moveId,"move-pic");
+ $("move").append(moveSpan);
+ const cheer=$("cheer"),left=5-c;
+ const cheerHtml=c===5?pic("high-five","cheer-pic","The two boys give a high five to celebrate.")+`<p>High five! All five done.</p>`:c?pic("laughing","cheer-pic","The two boys laugh and cheer you on.")+`<p>Well done. ${left} more ${left===1?"square":"squares"} to hop.</p>`:"";
+ if(cheer.dataset.h!==cheerHtml){cheer.dataset.h=cheerHtml;cheer.hidden=!cheerHtml;cheer.innerHTML=cheerHtml}
+ $("acts").innerHTML=A.map((a,k)=>{const on=!!r.done?.[k];return`<article class="act" id="act${k}">${card(a,k,`<div class="row"><button class="btn${on?" on":""}" data-done="${k}" aria-pressed="${on}">${on?"Done ✓":"Mark done"}</button>${on?"":`<button class="btn" data-swap="${k}">Swap idea</button>`}</div>`,true)}</article>`}).join("");
  $("ih").textContent="All ideas, "+g.n[0].toLowerCase()+g.n.slice(1);
  $("fl").innerHTML=["All",...SK.map(s=>s[0])].map((t,i)=>`<button data-f="${i-1}" aria-pressed="${filt===i-1}">${t}</button>`).join("")+`<button data-free aria-pressed="${free}">Nothing needed</button>`;
  $("list").innerHTML=g.a.flatMap((l,k)=>filt<0||filt===k?l.filter(a=>!free||a.need==="Nothing").map(a=>`<article class="act">${card(a,k)}</article>`):[]).join("")||"<p>Every idea here needs a small household item. Turn off “Nothing needed” to see them.</p>";
